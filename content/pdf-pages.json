@@ -1,0 +1,662 @@
+{
+  "source": "1776164680801_guideline_10ab45a9-9300-4cfc-a077-5618190aa93b 1.pdf",
+  "pageCount": 164,
+  "pages": [
+    {
+      "page": 1,
+      "text": "[General Instructions] Unified Ontology Annotation Instructions Status: DRAFT | Ready for REVIEW | ACCEPTED | OBSOLETE Version: 1.00 Author: Stephen Bugge Andrea Bautista (Woven by Toyota, U.S., Inc.) Alexander Song (Woven NA) Lenny Pak Created: Dec 13, 2024 Last updated: Jul 14, 2025 Reviewer Status Notes Person Not started Person Not started Person Not started Person Not started Introduction The goal of this project is to provide data to enable correctly identifying objects of interest. These instructions are written to take advantage of standardized Target Object definitions and labeling procedures while still allowing flexibility in the data and scene format, not all definitions and requirements are applicable to all tasks. It is expected that project creators and owners will pick and 1"
+    },
+    {
+      "page": 2,
+      "text": "choose which classes and attributes to include, this document attempts to provide a uniform set of definitions and standards to support a variety of use cases. Keywords will be Capitalized and Bold and are used to shorten text where possible, Keywords reference one of the following, a Section Heading in this document. a Label Class with its own definition section, an Attribute a or a word contained in the Glossary at the end of this document which defines how those Keywords are used within this document. Using the document outline to navigate is recommended. This document attempts to cover as many possible cases as could be anticipated for past, current, and future projects until approximately 2030, it has become a very long document and it is not recommended to try to read in its entirety in one sitting. Answers for most questions can be found by consulting the General Instructions first, then proceeding to the Label Specific Instructions in the appropriate section, newer users may want to have the Glossary up in a separate tab for reference. General Instructions Annotate all objects that can be identified with at least 80% confidence as one of the required label classes with a bounding box or 3D cuboid as appropriate. ● Do not label Objects that cannot be determined what and where it is with at least 80% certainty ● Try to avoid annotating representations (Reflections, Statues, Animatronics, Billboard Images, etc.) of Target Objects if they can be detected as such, it is OK if very accurate representations are annotated. ● A Target Object should be annotated if at least 2 Lidar points can be associated with it in a 3D Scene or if it is a minimum of 10 Pixels x 10 Pixels in a 2D or Pseudo 3D Scene ○ Some Classes require higher thresholds, thresholds listed specifically in a Label Class definition take priority over the general rules. ● It is important that no part of the Target Object be excluded or Clipped from the Bounding Box or Cuboid, unless specifically instructed in the Label Class Definition. ○ For 3D scenes, it is acceptable to exclude up to 2 Lidar points even if they are associated with an object. ○ For Objects with protruding accessories specific guidance will be given within the Label Class Definition. ○ It is possible that the point cloud for a Target Object will be distorted due to the spinning of the LIDAR sensor, if necessary expand the Cuboid to include the full extent stretched point clouds. ○ LIDAR sometimes produces echo points, drift points, or other phantom returns. Clip points which appear to be phantom returns. 2"
+    },
+    {
+      "page": 3,
+      "text": "■ Identify these by comparing to imagery, if the points describe a feature on the vehicle which clearly isn’t present, for example a spike that extends half a meter above a clearly smooth roof top, exclude it. ■ Phantom points are LiDAR returns (such as echo or drift points) that do not represent real object surfaces. ■ They should always be excluded from cuboids and are not subject to the “exclude up to 2 points” rule. ○ How to Identify Phantom Points: ■ Continuity – If the points suddenly become sparse or disconnected from the object surface, the separated part is phantom. ■ Shape Consistency – If the points deviate from the object’s natural shape (e.g., trails behind a vehicle, floating clusters), they are phantom. ■ Temporal Stability – If the points only appear/disappear in a few frames or drift inconsistently, they are phantom. 3"
+    },
+    {
+      "page": 4,
+      "text": "When stationary objects “move” in 3D position. Links to the related part for cross reference: Traffic Light Road Object Stationary objects, such as traffic lights and road objects, are not expected to move in 3D position, though their point clouds may “move” in the 3D position across the frames for various reasons. This section describes how to handle such cases. Sample of “moving” stationary object (Pole as sample ) : Since a lidar point cloud is accumulated for a static object in WCS coordinate, once a static object is annotated in a frame, it should be in the same position. But, this pole keeps moving (in this case, ● Initial frame 4"
+    },
+    {
+      "page": 5,
+      "text": "at a maximum 1.6 [m] in top-down view). ● After 5sec Tolerance (Criteria for judging “moving” and reporting) If a stationary object is not fitting inside a static cuboid more than 90% in the top-down view across the frames in a scene, regard the object as a “moving stationary object”. How to deal with such objects and scenes Annotate such an object as a dynamic cuboid . Label it at the first visible frame, then go to the next frame, until lidar points are not fitted in cuboids anymore, then adjust, then till the last visible frame. 5"
+    },
+    {
+      "page": 6,
+      "text": "Treat the scene as “containing a moving stationary object” and report it (task ID and object ID for verification). But you don’t have to quarantine the scene only because of this issue. ● It is also important that excess background space not be captured, so the Buffer around the image or points must be 20 cm or less in a 3D Annotation or 2 Pixels or less in a 2D or Pseudo 3D Annotation. ○ Some Classes require tighter tolerances, tolerances listed specifically in a Label Class definition take priority over the general sizing rules. ○ If these goals are in conflict include all of the Target Object as a priority, individual Classes may have extra guidance in the Class Definition ○ For 3D Scenes establish the Cuboid size when the point cloud has the highest point density ■ For very sparse point clouds use the sizing guidelines in the Label Class Definitions to estimate the cuboid size, use imagery to assist placement if needed. ■ For Frames where the Target Object is distant or partially occluded there may be substantial buffers between the visible points and edge of the estimated annotation, this is expected. ○ For 2D Scenes Determine the appropriate size of the Annotation in each Frame ○ In either 2D or 3D scenes where some of the target object is occluded, reference sizes for the target object are provided in the Label Class definitions. ■ These size references can also be used to help estimate distances or sizes in annotation tools lacking a measure function. ● For Scenes where there is both LIDAR and Imagery annotate to the LIDAR point cloud, even if slightly offset from imagery. ○ If there is substantial disagreement between imagery and LIDAR, defined as if the Lidar Points overlaid on the Imagery in a 2D representation has 50% or more of the LIDAR points outside of the corresponding object in the image, notify the project owner or your customer point of contact (for 3rd party vendors notify your team lead to insure a proper communication is made) so the underlying data can be evaluated. ● If there are 2 or more LIDAR points for an Object, but the Object is not visible anywhere in Imagery throughout the Scene, then no annotation is required. However, if the Object is visible in Imagery somewhere throughout the Scene, then annotation is required. With auto-labeling, an Object might be automatically annotated regardless of whether it is visible in Imagery or 6"
+    },
+    {
+      "page": 7,
+      "text": "not, therefore in the former case (when the Object is not visible anywhere in Imagery throughout the Scene), the annotation must be removed. ● A Target Object that moves at any point during a Scene longer than 1 Frame is Dynamic and should be labeled in each frame it meets the labeling requirements listed in the Label Class Definitions for that Object . ○ In Single Frame Scenes Stationary/Dynamic may be set as an Attribute, tips for identifying if a Target Object is Dynamic may be included in the Label Class definitions. ○ The Annotation ID for a Dynamic Object should be consistent throughout the Scene in a multi-frame scene this may require the assignment of a tracking ID or manually adjusting the ID depending on the Annotation tool used. Refer to the tool usage guide for how to do this. ● A Target Object that does not move at any point during a Scene longer than 1 Frame is Stationary and should be labeled as such through the entire Scene . ○ In Single Frame Scenes Stationary/Dynamic may be set as an Attribute, tips for identifying if a Target Object is Stationary may be included in the Label Class definitions. ○ The Annotation ID for a Stationary Object should be consistent throughout the Scene in a multi-frame scene this may require the assignment of a tracking ID or manually adjusting the ID depending on the Annotation tool used. Refer to the tool usage guide for how to do this. ● In a Single Frame task refer to the Label Class Definitions for the conditions for being labeled as Stationary or Dynamic. ● 3D Cuboids require a Heading , the Heading should be set to the front of the Object as specified in the Label Class definitions. Any special rules regarding Heading, which is most likely for objects that lack an obvious ‘front’, will also be specified in the Label Class Definition. ● When a so-called “split-data” issue, which is often caused by use of multiple LiDAR sensors, is found, select or show only the point clouds from the designated LiDAR sensor and ignore those from the other sensors which cause the split. The designated LiDAR number is 401 as default. Also see the illustration below. 7"
+    },
+    {
+      "page": 8,
+      "text": "Once a proper Annotation frames the Object, Attributes for that Object should be set as specified in the Object Label Class Definitions. Not all Classes and Attributes may be used in all projects, during a project ramp-up period confirm that an omission is intentional, once a project reaches the production phase assume that the omission of a Class or Attribute is intentional and it is not necessary to include in Labeling . <Refer to Review tabs for Class Specific Instructions> Glossary of Terms This section is used to clarify the usage of words or terms that may be confusing, highly technical, or have a usage very specific to the subject matter. 2D Scene: A Scene where flat camera imagery is labeled with Bounding Boxes. 3D Scene: A Scene where LIDAR points and/or Radar Points are annotated, likely with camera imagery for additional reference Annotation: the collective term for 2D Bounding Boxes , Pseudo-3D Bounding Boxes , and 3D Cuboids that cover an object that is a member of a target class listed in the Label Class definitions sections of these instructions. Attribute: Additional data assigned to Annotations with certain Classes giving additional information about the Object the Annotation covers. Bounding Box: A 2 Dimensional annotation enclosing an Object 8"
+    },
+    {
+      "page": 9,
+      "text": "Buffer: The amount of background imagery allowed inside the Bounding Box or Cuboid , or how far from the edge of the Traffic light it is acceptable for the Bounding Box to be. Class, Class Label, Label Class, or Label: A data label assigned to an Annotation that generally describes what the Annotation covers. Individual Classes are defined in the Label Class definitions sections of these instructions. Clip, Clipping, or Clipped: In annotation projects an Annotation is often described as Clipping if the Bounding Box or Cuboid excludes a portion of the target Object . For example a Bounding Box around a car that failed to include the rear bumper would be described as Clipping the rear bumper. Combination Scene: A Scene where some Objects are labeled in the Flat 2D space of Camera Images and other Objects are labeled in a 3D space. Cuboid: A 3 dimensional annotation drawn around LIDAR points representing an Object with a listed Class Label Dynamic Object: Any member of one of the listed classes that is in motion through any part of the Scene . Ego, Ego Vehicle, or Collection Vehicle: 3 terms referring to the vehicle carrying the cameras and sensors providing the data that make up the scene. Frame: A Frame consists of the imagery and/or LIDAR assigned to a single timestamp within a Scene . Heading: The direction a 3D cuboid is moving or the side that aligns to the front of an Object , specific definitions of what is the front of an object will be found in the Label Class definitions. Imagery: In this document means pictures captured by a camera that is part of the Ego Vehicle’s sensor package. Keyword: A word with a specifically defined meaning in the context of this document. Keywords reference one of the following, a Section Heading in this document. a Label Class with its own definition section, an Attribute a or a word contained in the Glossary. LIDAR: LIDAR is an acronym for Ligƒht Detection and Ranging, typically using a laser as the light source. 9"
+    },
+    {
+      "page": 10,
+      "text": "Object: A catch all term for all items that should be covered by an Annotation and Labeled , a list of these objects is defined in the Label Class definition sections of these instructions. Pseudo-3D Bounding Box: An Annotation type that combines a bounding box with a linked perspective trapezoid, with a dividing line between the bounding box and perspective trapezoid at a corner of the Target Object where a side that is flat to the current viewpoint meets a side that moves away from current viewpoint. Scene: In the context of this document the Scene is the portion of the data capture presented for annotation from the first to last Frame. Frame . A Scene is broken into Frames . It is possible for a Scene to be only a single Frame in which case Scene and Frame may be used interchangeably. Stationary Object: Any member of one of the listed classes that remains unmoving through the entire scene, or meets the guidelines to be considered Stationary presented in the Label Class Definition for single Frame Scenes. Target Object: The subject of an Annotation being described in an example or description or a reference to an Annotation currently being worked on. 10"
+    },
+    {
+      "page": 11,
+      "text": "[Vehicles] Unified Ontology Annotation Instructions Status: DRAFT | Ready for REVIEW | ACCEPTED | OBSOLETE Version: 1.00 Author: Stephen Bugge Andrea Bautista (Woven by Toyota, U.S., Inc.) Alexander Song (Woven NA) Lenny Pak Created: Dec 13, 2024 Last updated: Sep 4, 2025 Reviewer Status Notes Masaaki (Macky) Ya… Approved Anastasia Dubrovina Not started Wadim Kehl Not started Christian Potthast Not started Optional review Shota Makita (DEN… Approved Eiji Nakatsugawa Approved Mike Elkins Approved Chris Ochoa Under review Jacopo Serafin Under review Made first pass Amruta Kulkarni In progress Phuc Truong Not started"
+    },
+    {
+      "page": 12,
+      "text": "Reviewer Status Notes Takeki Mori Not started Nagisa Koyama Approved Completed on Mar 11, 2025 Ken Tanabe Under review Made first pass Mar 10, 2025 Hayato Ito Not started Alireza Nakhaei Not started Peyman Yadmellat Under review Label Class Definitions and Attributes Label Class Definitions and Attributes are governed by the Unified Annotation Ontology and should match, changes to the Unified Ontology will require updates to this document. Vehicles Vehicle Class and Attribute Overview Label class Common Attributes & options Specific attribute & options Note"
+    },
+    {
+      "page": 13,
+      "text": "Standard Vehicle Standard_Vehicle Covers common privately owned cars, vans, and small trucks. ● Brake_Lights ** ○ [On, Off, Unknown] ● Turn_Signal** ○ [Left, Right, Both, None, Unknown] ● Headlights_Taillights ** ○ [On, Off, Unknown] ● Open_Door** ○ [None, Left, Right, Back, All, Left_Back, Right_Back, Left_Right] ● Emergency Vehicle** ○ [Active, Inactive, False, UnknownStatus] *: select only one per scene (task) **: select per frame Large Vehicle Large_Vehicle Covers most Trucks, Buses ● Emergency Vehicle** ○ [Active, Inactive, False, UnknownStatus] Towed Object Towed_Object Used to label anything Towed by another Class ● Emergency Vehicle** ○ [Active, Inactive, False, UnknownStatus] ● Towed_by * ○ [ID of towing vehicle] Other Vehicle Other_Vehicle Specialized or unusual vehicles. ● Emergency Vehicle** ○ [Active, Inactive, False, UnknownStatus] School Bus School_Bus ● Stop_and_do_not_pass ** ○ [True, False]"
+    },
+    {
+      "page": 14,
+      "text": "School Buses get a distinct class Standard Vehicle (Standard_Vehicle) Standard personal vehicles designed to transport ten people or less including personal pickup trucks. This category includes a wide variety of personal and small commercial vehicles including Taxi Cabs, Tuk-Tuks, and small work trucks. ● When Annotating a Standard Vehicle set the bounding box or cuboid to closely follow the main body. Exclude side mirrors, antennas, flags, small decorative accessories, rooftop signs, and roof racks. ● Open Car Doors may be clipped, there are separate attributes to be set for Open Doors. ● It is OK if these items are included as a result of extending the annotation to include oversize items as indicated below. ● Include heavy or substantial items which extend the length or width of the vehicle and present a collision risk, such as ladders or lumber. Extend the bounding box or cuboid for this pickup to include the full length of the protruding lumber"
+    },
+    {
+      "page": 15,
+      "text": "● Over height or rooftop cargo should be clipped, if it does not present a collision risk, include it if it extends beyond the front, rear, or sides of the vehicle body. The Cargo Box on the top of this car can be clipped from the Standard Vehicle Annotation, it only adds height. The Bike Rack protruding from the rear needs to be included. ● The Front of a Standard Vehicle is defined as the end of the vehicle the driver faces during standard operation. The arrow indicates the direction the operator faces and points towards the front"
+    },
+    {
+      "page": 16,
+      "text": "● Standard Vehicles are sometimes carried as cargo on Large Vehicles in these cases the Heading for 3D cuboids should be aligned to the front of the Standard Vehicle. Standard passenger cars loaded on to a Car Carrier Truck. ● If a Standard Vehicle is being towed it should be labeled as Towed Object and labeled according to the Towed Object Label Class Definitions. The car in this image should receive the Towed Object label not the Standard Vehicle label ● Sizing guidelines are based on the Visual Style / Sub-Class Attributes below Standard VehicleTarget Object Example listing, not exhaustive"
+    },
+    {
+      "page": 17,
+      "text": "● Passenger vehicles commonly used by the general population, such as Sedans, Coupes, SUV’s, Pickups, and Minivans. In a highway scene, such as this one, the majority of vehicles are Standard Vehicles ● Pickups modified to hold extra tools or possibly with tools installed are also Standard Vehicles ● Guide Vehicles for Smart Cities should be labeled as Standard Vehicles Image of Smart City Mobility Guide to be added when available/released"
+    },
+    {
+      "page": 18,
+      "text": "● Enclosed 4 Wheeled ATV’s should be labeled as Standard Vehicles A polaris ATV ● Large Golf Carts that are semi enclosed should be labeled as Standard Vehicles Golf Carts allowed to be driven on the road in many locations in the USA, Florida is the most permissive allowing unlicensed drivers as young as 14 to drive them on residential roads as long as they do not exceed 20 MPH."
+    },
+    {
+      "page": 19,
+      "text": "● Larger delivery robots designed to operate on roads at moderate to high speeds (40 KPH or greater). Nuro grocery delivery vehicles meet the criteria to be labeled as Standard Vehicles Emergency Vehicle Attribute Options Examples The vehicle performs an emergency or law enforcement function, and has active emergency lights. Active This Los Angeles Fire Department Battalion Chief car is an Emergency Vehicle with an active Emergency Light bar."
+    },
+    {
+      "page": 20,
+      "text": "The vehicle performs an emergency or law enforcement function, but the emergency lights are inactive, such as a Police car patrolling. Inactive This Tokyo Metro Police cruiser is an Emergency Vehicle but has inactive Emergency Flashers. The vehicle does not perform an emergency or law enforcement function, this includes government motor pool vehicles not belonging to Fire, Police, or Emergency Medical departments. False This City of Palo Alto vehicle is not an Emergency Vehicle, it is a city vehicle but does not perform an Emergency or Law Enforcement function The vehicle performs an emergency of law enforcement function, but the status of its emergency lights is not clear. Unknown Status Return to Class and Attribute Overview table Headlights / Taillights Attribute Options Examples"
+    },
+    {
+      "page": 21,
+      "text": "● The Headlights, including daytime running lights, or Taillights are visibly lit. On The headlights are clearly lit ● The Headlights or Taillights are visibly unlit Off The headlights are clearly off ● The Lights are not visible or the lit or unlit status is ambiguous Unknown In dense traffic it is common for only side panels to be visible, such as the 2 middle"
+    },
+    {
+      "page": 22,
+      "text": "cars, in this case use Unknown for the lights Return to Class and Attribute Overview table Brake Lights Attribute Options (Set per frame) Examples ● The Brake Lights are visibly lit. ● In the USA Brake Lights, Taillights, and Turn Signals can be combined in the lamp assembly. ○ Look for a center brake light. ○ In a multiframe scene compare light intensity, active brake lights are brighter. On The Brake Lights are clearly lit, in the USA a center Brake Light helps reduce ambiguity ● The Brake Lights are visibly unlit. Off The Brake Lights of this car are clearly unlit"
+    },
+    {
+      "page": 23,
+      "text": "● The Brake Lights are not visible, cannot be distinguished from Taillights, or the lit or unlit status is ambiguous. ● In the USA Brake Lights, Taillights, and Turn Signals can be combined in the lamp assembly which can create confusion, if the tips above do not resolve use Unknown. Unknown In night time scenes unknown will be used frequently for more distant vehicles where it may be difficult to tell if the lights are brake lights or just tail lights Return to Class and Attribute Overview table Turn Signal (turn_signal) Attribute Options (Set per frame) Examples ● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● ● In Single Frame Scenes only set to Left if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate Left The left turn signal is clearly active, separate Amber colored Turn Indicators make this unambiguous."
+    },
+    {
+      "page": 24,
+      "text": "● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● ● In Single Frame Scenes only set to Right if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate Right The Right turn signal is clearly active, separate Amber colored Turn Indicators make this unambiguous. ● Both Turn Signals are visibly active (Emergency or Hazard lights) ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● This Attribute should be set per frame ● In Single Frame Scenes only set to Both if Amber Colored signals are lit, otherwise use None or Unknown as appropriate. ● If one of the lights becomes invisible in the middle of a frame in Both, make it Unknown. Both This minivan has the Hazard Lights active"
+    },
+    {
+      "page": 25,
+      "text": "● During periods of flickering, the light should be labeled as ON, regardless of whether it appears off, until the flickering stops. Left / Right / Both common"
+    },
+    {
+      "page": 26,
+      "text": "● Turn signal lights are visible, but clearly not in use. None This vehicle has headlights and fog lights lit, but turn signals are clearly not in use ● The turn signals are not visible, or are ambiguous. In single frame scenes, turn signal activity may be difficult to determine particularly in North America where brake lights and turn signals may use the same light. Unknown It is unclear if this vehicle is using the right turn signal or has a faulty brake light on the right side in a single frame scene Return to Class and Attribute Overview table Open Door (open_door) Attribute Options (Check all that apply) Examples"
+    },
+    {
+      "page": 27,
+      "text": "● No doors are open None All doors are safely closed ● One or more doors are open on the left side of the Vehicle. ● This may be a sliding door on some vehicles. Left The left side door is open with cargo hanging out ● One or more doors are open on the right side of the Vehicle. ● This may be a sliding door on some vehicles. Right The right side door has opened while the car is driving"
+    },
+    {
+      "page": 28,
+      "text": "● The back door or hatch is open ● Do not use for an open trunk that is not connected to the passenger compartment. Back The rear door of this van is open in a relaxed setting ● At least one each of Left, Right, and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection All"
+    },
+    {
+      "page": 29,
+      "text": "● At least one each of Left and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection Left+Back ● At least one each of Right and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection Right+Back ● At least one each of Left and Right doors are open. ● Use this option only for tools that do not support multiple attribute selection Left+Right Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 30,
+      "text": "Large Vehicle (Large_Vehicle) Large Vehicles include Trucks, buses, Street Cars and other large vehicles used for the transport of passengers or goods in large quantities. Construction Vehicles are not included in this category and should be classified as Other Vehicle . Delivery Vans built on the same chassis as passenger vans, like the Ford Transit or Mercedes Sprinter should be labeled as Standard Vehicles . ● Freight Trucks should be labeled as Large Vehicles. Freight Trucks should be labeled as Large Vehicles ● Include special use Trucks such as food trucks if they are large and generally resemble one of the vehicle type examples in the Sub-Type attribute. Mobile Kitchen Food Trucks are very popular in many USA cities, this one is a modified Step-Van and should have the Large Vehicle Class and the Step-Van Sub-Class"
+    },
+    {
+      "page": 31,
+      "text": "● Tractor Trailer combination trucks should have only the Truck-Tractor labeled as a Large Vehicle, the trailer should be labeled as a Towed Object. ● Combination Trucks can be difficult to identify, features to look for are a wider gap between the cab and box than is present on a box truck, the presence of landing gear in the forward part of the trailer to keep it from tilting forward when disconnected, and combination trucks are generally longer than straight box trucks. A Tractor-Trailer combination truck, commonly called a Semi-Truck or Semi in the USA. Be sure to include the drive axles in the annotation."
+    },
+    {
+      "page": 32,
+      "text": ""
+    },
+    {
+      "page": 33,
+      "text": "● Label two boxes if any of the conditions are met ○ Head and body have different angle ○ Gap between head and body is larger than 0.5m ○ Towing hitch is visible ○ Other clear structural indication of articulation is visible ○ Total length is longer than 8m Head and body have different angle Gap between head and body is visible Length is longer than 8m"
+    },
+    {
+      "page": 34,
+      "text": "● Whenever there is a cuboid of Towed_Object in track, it is better to have a cuboid of Large Vehicle . Otherwise, the linked_id of Towed_Object will be meaningless. If only the Large Vehicle has less than 2 points in the middle of the frame, continue to add cuboid, expecting not only the Towed_Object but also the Large Vehicle . If it is not possible to determine whether the cab and the cargo box are separated or not through the task, the cab and the cargo box are put together and a cuboid is attached as Large_Vehicle ."
+    },
+    {
+      "page": 35,
+      "text": "● Buses of all types except School Buses should get the Large Vehicle label Small bus operated by a church in the USA A Tokyo city bus A privately operated tour bus"
+    },
+    {
+      "page": 36,
+      "text": "● Articulated buses should have only the front portion labeled as a Large Vehicle , the trailing part(s) should be labeled as Towed Objects Articulated buses like this one from New York should only have the front part labeled as Large Vehicle ● Motor coaches should get the Large Vehicle label A privately operated Motor Coach in the USA ● Large Recreational Vehicles are common in the USA, but less so in the rest of the world. They have an appearance similar to a motor coach but usually have fewer windows. The presence of roll out awnings or slide out panels that can be deployed when parked also help identify these vehicles. In the USA Recreational Camping Vehicles"
+    },
+    {
+      "page": 37,
+      "text": "● Do not include smaller camping vehicles that are closer in size to a van or are attachments to a pick-up truck, those should be labeled as Standard Vehicles ● Do not include Towed Camping Trailers, these should be labeled as Towed Objects, unless they are separated from a towing vehicle. ● Separated Travel Trailers should follow the size guidance in the Towed Object Sub-Classes to determine which class they belong to, most will be Standard Vehicles. can be very large, and are labeled as Large Vehicles. The Sprinter is a popular van for converting to a smaller camping vehicle, it is a Standard Vehicle with the Van Sub-Class Towed Camping Trailers should be labeled as Towed Objects"
+    },
+    {
+      "page": 38,
+      "text": "● Include Converted School-Buses in the Large Vehicle Category. In the United States, and in many other countries, surplus school buses are bought and transformed for a variety of uses. This former school bus in El Salvador is now a regular transit bus ● Large Vehicles should have antennas, flags, overhead cable connectors, small decorative accessories, and protruding side mirrors excluded. ● Dekotora should be evaluated in the same way, heavy solid pieces that protrude from the Front, Back, or Sides should be included. Parts that protrude above can be clipped. ● Open Doors can be clipped from the Annotation, there are separate Attributes to record the presence of open doors. Older electric buses connected to overhead power cables, when annotating one of these buses exclude the connection booms."
+    },
+    {
+      "page": 39,
+      "text": "● It is OK if these items are included as a result of extending the annotation to include oversize items as indicated below. Dekotora Trucks can have impressive additions. In this example the front Dekotora should be included, but the crown above the cab may be clipped from the annotation. Exclude the extended exhaust stacks and tall whip antennas on this customized Truck-Tractor"
+    },
+    {
+      "page": 40,
+      "text": "● Heavy or substantial protruding items which extend the width or length, such as, over-long or over-wide cargo, crane booms, winches, concrete chutes, extra axles, should be included if they present a collision risk. ● Over Height items can be clipped, if they do not present a collision risk. This Flatbed carrying pre-assembled roof trusses should have the Bounding Box or Cuboid extended to include the portion overhanging the rear, but should clip the over height portion which is not a collision risk. ● Detached freight trailers or multi-modal containers mounted on chassis should get the Large Vehicle label. Containers on the ground should not be labeled. Trailers or multimodal containers that are hooked to a Truck are Towed Objects. Some freight services will leave a trailer to be loaded and picked up later"
+    },
+    {
+      "page": 41,
+      "text": "This shipping container is not mounted on a chassis or train car, it is the functional equivalent of a shed. Do not annotate it. ● Large Vehicles are sometimes carried as cargo on Large Vehicles or Towed Objects , in these cases the Heading for 3D cuboids should be aligned to the front of the Large Vehicle This truck has another truck as cargo. Correct labeling has the pulling truck labeled as Large Vehicle , pulling a Towed Object , with another Large Vehicle as cargo on the Towed Object . ● If a Large Vehicle is being towed it should be labeled as Towed Object The lead truck is piggybacking trucks to a yard, only the lead truck is a Large Vehicle ,"
+    },
+    {
+      "page": 42,
+      "text": "the next three are Towed Objects Return to Class and Attribute Overview table Emergency Vehicle Attribute Options Examples ● The vehicle performs an emergency or law enforcement function, and has active emergency lights. Active A police mobile command truck with the flashing lights on should be attributed as an Active Emergency Vehicle ● The vehicle performs an emergency or law enforcement function, but the emergency lights are inactive, such as a Police car patrolling. Inactive A Hazmat response truck used by the Kanagwa Prefecture Police Department with the lights off should be attributed as an Inactive Emergency Vehicle"
+    },
+    {
+      "page": 43,
+      "text": "● The vehicle does not perform an emergency or law enforcement function, this includes government motor pool vehicles not belonging to Fire, Police, or Emergency Medical departments. False A truck in a similar style to the Kanagawa Haz-Mat response truck used by UPS for deliveries should have the Emergency Vehicle Attribute set to False Return to Class and Attribute Overview table Headlights / Taillights Attribute Options Examples ● The Headlights or Taillights are visibly lit. On The headlights are clearly lit"
+    },
+    {
+      "page": 44,
+      "text": "● The Headlights or Taillights are visibly unlit Off The headlights are clearly off ● The Lights are not visible or the lit or unlit status is ambiguous Unknown This semi is parked in a manner that neither the Headlights nor Taillights are visible Return to Class and Attribute Overview table Brake Lights Attribute Options Examples ● The Brake Lights are visibly lit. ● In the USA Turn Signals must be the lights closest to the corners on large vehicles, focus on the inner set of lights. ○ In a multiframe scene compare light intensity, active brake lights are brighter. On Brake Lights on a Semi-Truck may be hidden by the trailer. The Brake Lights on the trailer are synchronized to the Truck, it is OK to set the status to On if the Trailer Brake Lights are lit"
+    },
+    {
+      "page": 45,
+      "text": "● The Brake Lights are visibly unlit. Off The Brake Lights of this Semi are clearly unlit ● The Brake Lights are not visible, cannot be distinguished from Taillights, turn signals, or delineating lights, or the lit or unlit status is ambiguous. Unknown In addition to Tail-Lights, Brake Lights, and Turn Signals many trucks also have delineating lights for the purpose of making the extent of the trailer visible at night, these can make it difficult to identify Brake Lights. Make an effort to identify but it is OK to use Unknown if it is too difficult Return to Class and Attribute Overview table Turn Signal Attribute Options Examples"
+    },
+    {
+      "page": 46,
+      "text": "● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Left The left turn signal is clearly active, on this Semi-Truck making a difficult U-Turn ● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Right The Right turn signals are clearly active, the Vehicle is making a Right Turn and both Front and Back signals can be seen ● Both Turn Signals are visibly active (Emergency or Hazard lights) Both It is common practice for trucks with heavy loads to go slow on steep hills, they activate"
+    },
+    {
+      "page": 47,
+      "text": "the Hazard Lights to warn other drivers they are operating at lower speeds ● Turn signal lights are visible, but clearly not in use. None This vehicle has headlights lit, but turn signals are clearly not in use ● The turn signals are not visible, or are ambiguous. In single frame scenes, turn signal activity may be difficult to determine particularly in North America where brake lights and turn signals may use the same light. Unknown This is the same Dump Truck from above, at this angle it is unclear if it is using the right turn signal or has a faulty brake light on the right side in a single frame scene Return to Class and Attribute Overview table Open Door Attribute Options Examples"
+    },
+    {
+      "page": 48,
+      "text": "● No doors are open None All doors are safely closed as this New York City bus pulls away from a stop ● Door(s) is open on the left side of the Vehicle. ● This may be a sliding door on some vehicles. Left The left side door on this truck is open while the driver makes the climb to the driver’s seat. ● Door(s) is open on the right side of the Vehicle. ● This may be a sliding door on some vehicles. Right This RV is parked, has all the bump-outs"
+    },
+    {
+      "page": 49,
+      "text": "deployed and has the right door open to welcome guests ● A rear door or hatch is open Back The rear door of this Box Truck is open as it races down the freeway, hopefully the cargo is strapped down. ● At least one each of Left, Right, and Back doors are open. Use this option only for tools that do not support multiple attribute selection All ● At least one each of Left and Back doors are open. Use this option only for tools that do not support multiple attribute selection Left+Back ● At least one each of Right and Back doors are open. Use this option only for tools that do not support multiple attribute selection Right+Back"
+    },
+    {
+      "page": 50,
+      "text": "● At least one each of Left and Right doors are open. Use this option only for tools that do not support multiple attribute selection Left+Right Return to Class and Attribute Overview table Towed Object A trailer or member of another class that is being towed, or the back section(s) of an articulated vehicle should be labeled as a Towed Object and have the Towed by Attribute set. This class can include a wide variety of vehicles of varying sizes, the defining characteristic is that the Towed Object is being pulled by and is connected to, but not loaded on to, another labeled object. It is possible that a Towed Object could also be towing another Towed Object, such as with a 3 section articulated bus or truck with a tandem trailer. ● Freight Trailer A Semi Truck with Tandem Freight Trailers, The Truck is a Large Vehicle, each Trailer should be labeled separately as a Towed Object"
+    },
+    {
+      "page": 51,
+      "text": "● Rear portion(s) of an articulated bus This Articulated bus has 3 sections, it is correctly labeled as Large Vehicle, Towed Object, Towed Object. ● Rear portion of a rear tillered ladder truck The back part of this specialized fire truck is steered independent of the pulling cab, but has no motor of its own, so is a Towed Object ● Horse drawn carriage Horse drawn carriages are operated as tourist attractions in many urban areas in the USA"
+    },
+    {
+      "page": 52,
+      "text": "● Hand Pulled Rickshaw This Rickshaw in Kolkata should be labeled as a Towed Object, the Rickshaw operator should be labeled as a Pedestrian ● Bicycle towed trailer ● Train Cars other than the lead Locomotive The lead locomotive should be an Other Vehicle, every car after including the auxiliary locomotives are Towed Objects."
+    },
+    {
+      "page": 53,
+      "text": "● For Objects where it is not clear if it is towed, for example the rear portion of a bus is visible but it is not possible within the scene to tell if it is articulated, label it as the primary class. This close to the back of the bus it is impossible to tell if it is articulated, Label as a Large Vehicle in this case. ● The Front of a Towed Object is defined as the end the object is being pulled from. ● Towed Object annotations may overlap the annotation for the Towing Object depending on the connection type. ○ Smaller trailers usually use a ball hitch on an arm or tongue and do not overlap. ○ Larger Trucks and Trailers usually use a pin type connection over the rear axle or between paired rear axles ○ Articulated buses should be separated in the middle of the flexible sections This shows LIDAR Cuboid annotation of a Truck with Flatbed Trailer and attached Moffet Forklift. Correct Annotation has the front as Large Vehicle - Truck, Towed Object - Freight Trailer Flat, with the Forklift excluded from the trailer annotation except where they overlap, and the Moffet Forklift Annotated as Other Vehicle with the Cargo Attribute set to True"
+    },
+    {
+      "page": 54,
+      "text": "○ Hand or Animal pulled carts, carriages, and Rickshaws often have handles or hitches that extend to the front or even past the pulling animal or pedestrian, in these cases it is OK to fully overlap the Pedestrian or Animal annotation to cover the front extent of the handle or hitch. ● Small accessories such as flags, lanterns or lamps, mirrors, decorative accessories, antennas, or extended vertical exhaust stacks should be excluded. ● Open Doors may be clipped, there is a separate attribute for recording open doors. Uber operated a Coronation Carriage in London, the main body, wheels, driver, and hitching tack need to be included, but the ornate spires protruding above should be clipped."
+    },
+    {
+      "page": 55,
+      "text": "● Heavy or substantial accessories and cargo that extend the length or width and present a collision risk, such as crane booms, winches, concrete chutes, drop axles, or over-long or over-wide cargo should be included in the bounding box, unless the item should be labeled as another Class. ● Other class examples include Large Vehicles, Other Vehicles, and School Buses which could all be carried as Cargo. The edges of these massive tires on the flatbed should be included with the Towed Object annotation where they exceed the width and length of the trailer. This is a tricky case, it requires 3 Annotations. The Truck Tractor is a Large Vehicle, note the exhaust stacks are intentionally clipped. The heavy mining Dump Truck carried as Cargo is annotated separately as a Large Vehicle. Finally the drop-deck flatbed trailer is labeled as a Towed Object separately."
+    },
+    {
+      "page": 56,
+      "text": "● Identifying the connection or pivot point can be tricky for Towed Objects. ● For smaller trailers it is usually located on a tapered point at the front end of the trailer or on an arm extending past the front. ● For Larger Freight Trailers used by Semi-Trucks, a heavier connecting pin is typically located a little less than 1 meter back from the front of the trailer and connects to a receiver located above the drive axles. ● Articulated buses have a flexible section of the bus body at the point where the towed section is connected. Look for a soft material with accordion like folds. ● Animal pulled objects likely have a harness that attaches to the front shoulder of the pulling animal, the full hitching tackle should be included. There is a high chance this cuboid will overlap the pulling animal. ● Human pulled objects should include the full extent of the pulling handles. A small utility trailer connected to a standard vehicle using a common ball hitch at the very front Close up image of the connecting hardware on a Semi-Truck and Trailer The same truck and trailer connected and the trailer annotated"
+    },
+    {
+      "page": 57,
+      "text": "The Towed section of this articulated bus begins at the accordion folded flexible section of the bus body Include the rigid hitching shafts that attach to the collar in the annotation, the driving lines attached to the bit can be excluded as they are soft and flexible and will be included in the annotation of the Horse. The driver of a Rickshaw drives from in between the pulling handles and will nearly"
+    },
+    {
+      "page": 58,
+      "text": "always be overlapped by the Rickshaw annotation. Return to Class and Attribute Overview table Towed_by Attribute Options Examples ● An explicit link between a towed object and the Labeled Object that is towing it. An object of almost any class could be towing another object, including another towed object. Label_ID Link How to do this will vary by tool, refer to the user instructions, Towed Objects need to have the ID of the Towing Object listed in the Towed_by Attribute Return to Class and Attribute Overview table Emergency Vehicle Attribute Options Examples ● The vehicle performs an emergency or law enforcement function, and has active emergency lights. Active This rear tillered ladder truck has the lights on and should have the Emergency Vehicle set"
+    },
+    {
+      "page": 59,
+      "text": "to Active. The Towed Object part of this truck begins above the middle axle and extends to the back end. ● The vehicle performs an emergency or law enforcement function, but the emergency lights are inactive, such as a Police car patrolling. Inactive This trailer belongs to a Fire Department specialized rescue unit, the lights are off so it should have Emergency Vehicle set to Inactive ● The vehicle does not perform an emergency or law enforcement function, this includes government motor pool vehicles not belonging to Fire, Police, or Emergency Medical departments. False This towed outhouse could be handy for certain emergencies, but should have Emergency Vehicle set to False Return to Class and Attribute Overview table Headlights/Taillights Attribute Options Examples"
+    },
+    {
+      "page": 60,
+      "text": "● Taillights are visibly lit. This includes the temporary brake/taillights attached to vehicles by Tow operators On A towed car will likely have temporary lights attached by the Tow operator, use these lights to judge if taillights are lit in addition to those of the Towed Vehicle ● Taillights are visibly unlit Off The taillights on this trailer are dark ● Taillights are not visible, not present, or the lit or unlit status is ambiguous Unknown This DIY trailer for a bicycle has no lights of"
+    },
+    {
+      "page": 61,
+      "text": "any type, Unknown is appropriate in this case Return to Class and Attribute Overview table Brake Lights Attribute Options Examples ● The Brake Lights are visibly lit. ● In the USA Brake Lights, Taillights, and Turn Signals can be combined in the lamp assembly. ○ Look for a center brake light. ○ In a multiframe scene compare light intensity, active brake lights are brighter. ● Trailer brakes should match the towing vehicle, checking the vehicle may provide useful context On The Brake Lights are clearly lit, in the USA a center Brake Light helps reduce ambiguity ● The Brake Lights are visibly unlit. ● Trailer brakes should match the towing vehicle, checking the vehicle may provide useful context Off The Brake Lights of this trailer are clearly unlit"
+    },
+    {
+      "page": 62,
+      "text": "● The Brake Lights are not visible, cannot be distinguished from Taillights, the lit or unlit status is ambiguous, or are simply not present Unknown Trailers built for bicycles are usually only equipped with reflectors, and have no lights. Return to Class and Attribute Overview table Turn Signal Attribute Options Examples ● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Left The Left turn signal is active, in this case context clues are needed to confirm. Note the vehicle is crossing the lane line and correctly using the turn signal to make a lane change to the right"
+    },
+    {
+      "page": 63,
+      "text": "● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Right The Right turn signal is active, in this case context clues are needed to confirm. Note the vehicle is crossing the lane line and correctly using the turn signal to make a lane change to the right ● Both Turn Signals are visibly active (Emergency or Hazard lights) Both This semi trailer has added amber lights on the tail making it clear that Hazard Lights active"
+    },
+    {
+      "page": 64,
+      "text": "● Turn signal lights are visible, but clearly not in use. None This Articulated Bus has brake lights lit, but the amber turn signals above are clearly not in use ● The turn signals are not visible, or are ambiguous, or simply on present. In single frame scenes, turn signal activity may be difficult to determine particularly in North America where brake lights and turn signals may use the same light. Unknown This trailer designed to be pulled by a bicycle has only reflective devices and no turn signals, use unknown for this case. Return to Class and Attribute Overview table Open Door Attribute Options (Check all that apply) Examples"
+    },
+    {
+      "page": 65,
+      "text": "● No doors are open ● No doors are present None No doors are open on this flatbed trailer, because it doesn’t have any ● Door(s) is open on the left side of the Vehicle. ● This may be a sliding door on some vehicles. Left The left side door is open for loading and unloading passengers on this articulated bus in London"
+    },
+    {
+      "page": 66,
+      "text": "● Door(s) is open on the right side of the Vehicle. ● This may be a sliding door on some vehicles. Right The right side door of this articulated bus is open to load or unload passengers ● A rear door or hatch is open Back The back door of this trailer is open for loading ● At least one each of Left, Right, and Back doors are open. Use this option only for tools that do not support multiple attribute selection All"
+    },
+    {
+      "page": 67,
+      "text": "● At least one each of Left and Back doors are open. Use this option only for tools that do not support multiple attribute selection Left+Back ● At least one each of Right and Back doors are open. Use this option only for tools that do not support multiple attribute selection Right+Back ● At least one each of Left and Right doors are open. Use this option only for tools that do not support multiple attribute selection Left+Right Return to Class and Attribute Overview table Other Vehicle A broad category including several types of specialized, modified, or unusual vehicles. Emergency Vehicles, Construction Vehicles, Agricultural Equipment, Military Vehicles, Limousines, and Boats on land all are included in this category."
+    },
+    {
+      "page": 68,
+      "text": "● Any vehicle that moves on rubber or metal tracks should be considered an Other Vehicle This vehicle started as a van, but the addition of tracks and skis makes it an Other Vehicle . ● Vehicles fitted with blades, scoops, or buckets for moving or grading dirt or snow should be labeled as Other Vehicles Backhoes are common in US Construction sites, they should get the Other Vehicle label."
+    },
+    {
+      "page": 69,
+      "text": "● Bucket trucks, mobile scissor lifts, boom lifts, and other vehicles modified with an arm and bucket for lifting a pedestrian to reach a tall or high object should be labeled as an Other Vehicle ● Other Vehicles that include a crane or lift arm or telecoping section should have the full extent of that section included in the annotation. Also include stabilizing jacks if deployed. A Ford F-350 configured as a bucket truck. A rough terrain Scissor Lift"
+    },
+    {
+      "page": 70,
+      "text": "A mobile Boom Lift ● A boat on a trailer, cradle or on the ground should be labeled as an Other Vehicle . ○ If the boat is on a trailer and being towed it is a Towed Object. Boats on trailers parked at USA homes common in some areas, label these as Other Vehicles if the trailer is not attached."
+    },
+    {
+      "page": 71,
+      "text": "If the trailer is attached to a towing vehicle the boat and trailer should be labeled as a Towed Object ● A Limousine or a member of the Standard Vehicle class that has been modified to be more than 125% of normal length should be labeled as an Other Vehicle This Lincoln Navigator has been stretched to about 300% of its original length"
+    },
+    {
+      "page": 72,
+      "text": "● Military Vehicles are sometimes seen on roadways, these should be given the Other Vehicle label A German army heavy transport unloads a Tank. ● Streetcars, Trams and Trolleys that share the road with general traffic should get the Other Vehicle label A San Francisco California Streetcar"
+    },
+    {
+      "page": 73,
+      "text": "● Train should get the Other Vehicle label. Heavy freight railway in close proximity to roads in Seattle Light commuter rail running parallel to the roadway"
+    },
+    {
+      "page": 74,
+      "text": "● The Front of a Other Vehicle is defined as the end of the vehicle the driver faces during standard operation. ● Trams, Trolleys, and Streetcars sometimes have driver compartments at both ends, use other context, including movement direction in multi-frame scenes, to try to determine which is in use, it is the front. This vintage streetcar has an operator station at both ends, in this image the operator is visible through the glass and the electric connector boom is sloped away indicating the front is facing the camera ● The Front of an Other Vehicle is defined as the end of the vehicle the driver faces during standard operation. ● For construction vehicles where the body can rotate this can be based on the current direction the body is facing, regardless of the direction the tracks or wheels face. In the current frame the front of the excavator faces the dirt face it is working ● Other Vehicles are sometimes carried as cargo on Large Vehicles or Towed Objects , in these cases the Heading for 3D"
+    },
+    {
+      "page": 75,
+      "text": "cuboids should be aligned to the front of the Other Vehicle ● If an Other Vehicle is being towed it should be labeled as Towed Object ● Annotate the full extent of an Other Vehicle in most cases. Small or vertical accessories may be excluded, such as rooftop cargo, antennas, or exhaust stacks. ● In the case of a crane lifting a large object, include the full extent of the large object even if it is several meters above the ground. ● Open Doors may be clipped, there is a separate attribute for recording these. Return to Class and Attribute Overview table Emergency Vehicle Attribute Options Examples"
+    },
+    {
+      "page": 76,
+      "text": "● The vehicle performs an emergency or law enforcement function, and has active emergency lights. Active Police in the Denver area show off their snowcat with the lights active ● The vehicle performs an emergency or law enforcement function, but the emergency lights are inactive, such as a Police car patrolling. Inactive One of two special amphibious Search and Rescue vehicles used in Japan, this one has the light bar turned off and should be attributed as Inactive"
+    },
+    {
+      "page": 77,
+      "text": "● The vehicle does not perform an emergency or law enforcement function, this includes government motor pool vehicles not belonging to Fire, Police, or Emergency Medical departments. False This street sweeper has a light bar, but the amber colored lights are a slow moving vehicle warning, it is not an Emergency Vehicle. Return to Class and Attribute Overview table Headlights/Taillights Attribute Options Examples ● Headlights or Taillights are visibly lit. On On heavy equipment Headlights often double as worklights, they can be very bright"
+    },
+    {
+      "page": 78,
+      "text": "● Headlights or Taillights are visibly unlit Off The headlights of this Limousine are Off ● Headlights or Taillights are not visible, not present, or the lit or unlit status is ambiguous Unknown This Scissor Lift does not appear to have Headlights Return to Class and Attribute Overview table Brake Lights Attribute Options Examples"
+    },
+    {
+      "page": 79,
+      "text": "● The Brake Lights are visibly lit. ● In the USA Brake Lights, Taillights, and Turn Signals can be combined in the lamp assembly. ○ Look for a center brake light. ○ In a multiframe scene compare light intensity, active brake lights are brighter. On The Brake Lights are On for this stretched limousine. Don’t get distracted by the fancy door panel lights we do not care about those ● The Brake Lights are visibly unlit. Off The Taillights are lit on this custom Toyota Century stretched limo, but the higher intensity brake lights are Off ● The Brake Lights are not visible, cannot be distinguished from Taillights, or the lit or unlit status is ambiguous. ● In the USA Brake Lights, Taillights, and Turn Signals can be combined in the lamp assembly which can Unknown"
+    },
+    {
+      "page": 80,
+      "text": "create confusion, if the tips above do not resolve use Unknown. ● Also use this option for vehicles with no Brake Lights This track loader has been decorated for the holidays, and has the back end facing away from the camera. It is a little difficult to tell which lights belong to the vehicle and which are added decorations, a good candidate for unknown. Return to Class and Attribute Overview table Turn Signal Attribute Options Examples ● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Left On heavy equipment Turn Indicators may be located in unusual locations, for example this left trun signal is near the roof of this backhoe. ● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Right The Right turn signal on this Maybach S600 Limo is even clearly visible from the side."
+    },
+    {
+      "page": 81,
+      "text": "● Both Turn Signals are visibly active (Emergency or Hazard lights) Both This work crew takes safety seriously. The Bucket Truck has the Hazard Lights active in addition to having deployed pylons and having a flagger present ● Turn signal lights are visible, but clearly not in use. None This 1930 Ford Limousine has been retrofitted with turn signals to be road legal, they are inactive"
+    },
+    {
+      "page": 82,
+      "text": "● The turn signals are not visible, or are ambiguous or not installed. Unknown This tractor has a lot of flashing yellow lights on the back end, it isn’t clear if these are turn signals or just warning lights, use Unknown for this case Return to Class and Attribute Overview table Open Door Attribute Options (Check all that apply) Examples ● No doors are open ● No doors are present None This lawn tractor has no doors to open"
+    },
+    {
+      "page": 83,
+      "text": "● The vehicle has an open front entry hatch, this is sometimes seen on construction equipment Front The operator is opening the front access hatch on this Skid Steer ● Door(s) is open on the left side of the Vehicle. ● This may be a sliding door on some vehicles. Left The left side door on this Excavator is open. On an Excavator the Front is based on the direction the operator faces, this door would be to the operator’s left side"
+    },
+    {
+      "page": 84,
+      "text": "● Door(s) is open on the right side of the Vehicle. ● This may be a sliding door on some vehicles. Right The fancy Gull-Wing right side door of this stretched Escalade is open ● A rear door or hatch is open Back The rear door of this van is open in a relaxed setting ● At least one each of Left, Right, and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection All ● At least one each of the Left and Back doors are open. Left+Back"
+    },
+    {
+      "page": 85,
+      "text": "● Use this option only for tools that do not support multiple attribute selection ● At least one each of the Left and Front doors are open. ● Use this option only for tools that do not support multiple attribute selection Left+Front ● At least one each of the Right and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection Right+Back ● At least one each of the Right and Front doors are open. ● Use this option only for tools that do not support multiple attribute selection Right+Front ● At least one each of the Left and Right doors are open. ● Use this option only for tools that do not support multiple attribute selection Left+Right ● Both Front and Back doors are open. Front+Back"
+    },
+    {
+      "page": 86,
+      "text": "● Use this option only for tools that do not support multiple attribute selection ● At least one Door on each side except the Right is open ● Use this option only for tools that do not support multiple attribute selection Front+Back+Left ● At least one Door on each side except the Left is open ● Use this option only for tools that do not support multiple attribute selection Front+Back+Right ● At least one Door on each side except the Back is open ● Use this option only for tools that do not support multiple attribute selection Left+Right+Front ● At least one Door on each side except the Front is open ● Use this option only for tools that do not support multiple attribute selection Left+Right+Back Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 87,
+      "text": "School Bus Buses with dedicated service for transporting students to and from school get a separate category due to having special legal status in most parts of the world. When unloading and loading passengers in many countries, there is a ‘stop and do not pass’ rule for other vehicles on the road. ● In the US and many other countries School buses are quickly recognizable by a Yellow or Orange color, wording in the local language saying “School” or “School Bus” and some form of visual warning warning when it is stopped and loading or unloading school children, such as an extended Stop sign and Red flashing lights. A common appearance for a School Bus in the Americas ● School buses may have varied appearances in different parts of the world. Identifying them is not always easy. Additional context clues may be needed, such as identifying the country the scene is in and checking local customs. In Japan some school buses are highly decorated and resemble popular children’s characters"
+    },
+    {
+      "page": 88,
+      "text": "● School buses are painted Yellow or Orange in most countries where they are operated, but there are exceptions such as Mexico where School buses are often painted in the school colors of the school they serve. ● Look for keywords such as Academy, College, Daycare, Kindergarten, Montessori, School, or University in languages that fit the context of local scenery. This Bus for Universidad Tecnologica de la Luna in Mexico is decorated with UTL logo and colors ● Do not rely entirely on shape to recognize a School Bus, used School buses are often reused for other purposes. Look for indications that it might be a secondary use such as route numbers, modifications to the design, and removal of stop signs and warning lights. This older model school bus has been converted for use as a route transit bus in El Salvador, note the Stop Sign has been removed, it has been repainted and has a Route Number added."
+    },
+    {
+      "page": 89,
+      "text": "● Some countries use dedicated public transit routes for school transport, if it is not possible to distinguish from a regular transit bus label it as a Large Vehicle Germany uses regular transit buses for student transportation, they can be identified by the route sign reading Schulbus, but this may not be readable unless the Ego is very close ● Include the Stop sign if extended in the annotation, also include the crossing barrier if present and extended. ● Exclude decorative accessories, tall antennas, extended mirrors, or tall exhaust stacks. ● Open Doors may be clipped, there is a separate attribute to record open doors. Some locations in the USA require a schoolbus to be fitted with an extendable crossing barrier to discourage children from crossing too close to the bus. If this barrier is in use, include it in the annotation. Return to Class and Attribute Overview table Stop and do not pass Attribute Options Examples"
+    },
+    {
+      "page": 90,
+      "text": "● The school bus is stopped with red flashing lights and an extended stop sign. True ● The school bus is in motion or may be stopped without loading or unloading passengers, the red flashing lights are not active and the Stop Sign is retracted. False Headlights/Taillights Attribute Options Examples"
+    },
+    {
+      "page": 91,
+      "text": "● Headlights and/or Taillights are visibly lit. On This school bus has the headlights on because of rain. ● Headlights and/or Taillights are visibly unlit Off The headlights are dark on this schoolbus ● Taillights are not visible, not present, or the lit or unlit status is ambiguous Unknown Due to image truncation neither the Headlights or Taillights are in the frame, use Unknown in this case Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 92,
+      "text": "Brake Lights Attribute Options Examples ● The Brake Lights are visibly lit. ● In the USA Brake Lights, Taillights, and Turn Signals can be combined in the lamp assembly. ○ Look for a center brake light. ○ In a multiframe scene compare light intensity, active brake lights are brighter. On The Brake Lights are clearly lit, this school bus has a set of dedicated brake lights to reduce ambiguity Look for active Yellow Flashers that warn the Red Do not Pass flashers will soon be activated, the brake lights are often also lit as the bus prepares to stop."
+    },
+    {
+      "page": 93,
+      "text": "● The Brake Lights are visibly unlit. Off The Brake Lights of this School Bus are clearly unlit ● The Brake Lights are not visible, cannot be distinguished from Taillights, or the lit or unlit status is ambiguous. ● In the USA Brake Lights, Taillights, and Turn Signals can be combined in the lamp assembly which can create confusion, if the tips above do not resolve use Unknown. Unknown On this crowded street most of the lights of the School Buses cannot be seen, this is a good case for Unknown. Return to Class and Attribute Overview table Turn Signal Attribute Options Examples"
+    },
+    {
+      "page": 94,
+      "text": "● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Left The left turn signal is clearly active, separate Amber colored Turn Indicators make this unambiguous. ● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA Right This headlight and turn signal assembly makes detecting the active turn signal a little difficult, but careful observation shows it to be lit. ● Both Turn Signals are visibly active (Emergency or Hazard lights) Both"
+    },
+    {
+      "page": 95,
+      "text": "This school bus was recently in a collision, the Hazard Lights are activated while the Tow Truck is hooking up ● Turn signal lights are visible, but clearly not in use. None No turn signals are active on this School Bus ● The turn signals are not visible, or are ambiguous. In single frame scenes, turn signal activity may be difficult to determine particularly in North America where brake lights and turn signals may use the same light. Unknown The 3 buses towards the back of this line have their turn signals concealed by Pedestrians in the foreground, use Unknown for this case Return to Class and Attribute Overview table Open Door Attribute Options Examples"
+    },
+    {
+      "page": 96,
+      "text": "● No doors are open None All doors are safely closed ● Doors are open on both sides of the bus Both Some School Buses in New York City have a secondary door behind the driver’s seat. The bus in this image has the door closed and is in motion so this should not have the Open door attribute set to Both however, it should be set to None"
+    },
+    {
+      "page": 97,
+      "text": "● Door(s) is open on the left side of the bus. Left In countries where vehicles drive to the left of the center stripe the main door may be on the left side, though imported American school buses are also commonly used. ● Door(s) is open on the right side of the bus. Right In countries where vehicles drive to the right of the center stripe the main door to a schoolbus is almost always on the right side"
+    },
+    {
+      "page": 98,
+      "text": "● A rear door or hatch is open Back On most school buses the rear door is an emergency exit and will rarely be seen opened ● At least one each of the Left, Right, and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection All ● At least one each of the Left and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection Left+Back ● At least one each of the Right and Back doors are open. ● Use this option only for tools that do not support multiple attribute selection Right+Back ● At least one each of the Left and Right doors are open. Left+Right"
+    },
+    {
+      "page": 99,
+      "text": "● Use this option only for tools that do not support multiple attribute selection Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 100,
+      "text": "[Bicycles/Pedestrian] Unified Ontology Annotation Instructions Status: DRAF T | Ready for REVIEW | ACCEPTED | OBSOLETE Version: 1.00 Author: Stephen Bugge Andrea Bautista (Woven by Toyota, U.S., Inc.) Alexander Song (Woven NA) Lenny Pak Created: Dec 13, 2024 Last updated: Jul 14, 2025 Reviewer Status Notes Masaaki (Macky) Ya… Approved Anastasia Dubrovina Not started Wadim Kehl Not started Christian Potthast Not started Shota Makita (DEN… Approved Eiji Nakatsugawa Approved Mike Elkins Not started Chris Ochoa Not started Jacopo Serafin Under review Made first pass"
+    },
+    {
+      "page": 101,
+      "text": "Reviewer Status Notes Amruta Kulkarni Not started Phuc Truong Not started Takeki Mori Not started Nagisa Koyama Approved Ken Tanabe Under review Made first pass Mar 10, 2025 Hayato Ito Not started Alireza Nakhaei Not started Peyman Yadmellat Not started"
+    },
+    {
+      "page": 102,
+      "text": "Label Class Definitions and Attributes Label Class Definitions and Attributes are governed by the Unified Annotation Ontology and should match, changes to the Unified Ontology will require updates to this document. Bicycles & Pedestrians Bicycle/Pedestrian Class and Attribute Overview Label class Common Attributes & options Specific attribute & options Note Pedestrian (Pedestrian) People not in vehicles or riding a label class with a Rider Attribute Typical image ● Pedestrian Pose (Pedestrian_Pose)** ○ [Standing, Sitting, Lying, Unknown ] ● Emergency Personnel (Emergency_Personnel)* ○ [True, False] ● Traffic Flagger (Traffic_Flagger)* ○ [True, False] *: select only one per scene (task) **: select per frame Bicycle (Bicycle) A non-motorized vehicle that is generally two-wheeled and is propelled by pedals Typical image ● Action (Action)** ○ [Ridden, Walked, Racked, Parked, Other] ● Turn Signal (Turn_Signal)** ○ [Left, Right, Both, None, Unknown]"
+    },
+    {
+      "page": 103,
+      "text": "Wheeled Slow (Wheeled_Slow) A broad category for objects with wheels that may be pushed, pulled, or ridden but do not fit into Bicycle or Motorcycle classes Typical image ● Action (Action_wheeled_slow)** ○ [Ridden, Pushed, Pulled, Racked, Parked, Other] Motorcycle (Motorcycle) A motorized vehicle that only has 2 or 3 wheels and no doors or is not at least partially enclosed Typical image ● Action (Action)** ○ [Ridden, Walked, Racked, Parked, Other] ● Emergency Vehicle (Emergency_Vehicle)** ○ [Active, Inactive, False, UnknownStatus] ● Headlights / Taillights (Headlights_Taillights)** ○ [On, Off, Unknown] ● Brake Lights (Brake_Lights)** ○ [On, Off, Unknown] ● Turn Signal (Turn_Signal)** ○ [Left, Right, Both, None, Unknown] e-Scooter (e_Scooter) A small lightweight mode of transportation that has a platform for standing on and generally 2 wheels Typical image ● Action (Action)** ○ [Ridden, Walked, Racked, Parked, Other] ● Headlights / Taillights (Headlights_Taillights)** ○ [On, Off, Unknown] ● Brake Lights (Brake_Lights)** ○ [On, Off, Unknown] ● Turn Signal (Turn_Signal)** ○ [Left, Right, Both, None,"
+    },
+    {
+      "page": 104,
+      "text": "Pedestrian (Pedestrian) People not in vehicles or riding a label class with a Rider Attribute. Pedestrians may be engaged in a wide variety of activities in varied locations, look carefully for them. ● The front of a Pedestrian is defined as the direction the chest faces, it is the best indicator of direction of travel Pedestrians crossing in opposite directions Unknown] Other Pedestrian/Bicycle (Other_Pedestrian_Bicycle) Use this class for New or Unusual Human Powered or Motorized devices where the user or operator is not in an enclosed compartment that is not covered by another Label Class Typical image ● Action (Action)** ○ [Ridden, Walked, Racked, Parked, Other]"
+    },
+    {
+      "page": 105,
+      "text": "● Make sure that the center of the waist is in the center of the 3D Cuboid. With making it center establish the Cuboid size when the arm or leg is the most stretched in the sequence. ● Items the pedestrian is using or carrying such as tools, parcels, luggage, or sports equipment, should be included in the annotation, unless they belong to another Label Class, such as Wheeled Slow or Bicycle. This pedestrian’s messenger bag should be fully included in the Annotation"
+    },
+    {
+      "page": 106,
+      "text": "This pedestrian is adding fuel to a tool. The tool is sitting on the ground and should not be included in the annotation, except where the pedestrian overlaps it. The pedestrian’s broad brim hat and the fuel can should be fully included. ● Walking assistance devices like canes, walking sticks, or crutches must be included in the annotation. ● Pedestrians using walkers fitted with wheels should be labeled as “Wheeled Slow” Include the cane in the annotation."
+    },
+    {
+      "page": 107,
+      "text": "● Pedestrians using a white cane ahead of them must have the entirety of the white cane included in the annotation White canes used by vision impaired or blind pedestrians must be fully included in the annotation ● Include Pedestrians using Skateboards, Hoverboards, and Rollerskates in the Pedestrian class Annotate people using rollerblades as Pedestrians Return to Class and Attribute Overview table Pedestrian Pose (Pedestrian_Pose) Attribute Options Examples"
+    },
+    {
+      "page": 108,
+      "text": "● The Pedestrian is upright with feet on the ground, whether stationary or in motion. ○ Includes pedestrians that have jumped off the ground Standing ● The Pedestrian is sitting on another object or the ground. ○ Includes pedestrians exiting vehicles with feet or knees on the ground but body still seated. ○ Also includes pedestrians in a kneeling or crouched position close to the ground. Sitting ● The Pedestrian lying down on the ground or another object in a pose where the body is largely parallel to the ground. Lying"
+    },
+    {
+      "page": 109,
+      "text": "● If the Pedestrian is partially occluded and it is not possible to determine if they are sitting or standing, use Unknown. ● Also use unknown if a pedestrian appears to be in a state of transition between one of the above, for example falling over, partially standing but not fully upright, or in an unusual yoga pose. Unknown In crowded areas it may be difficult to tell the position of a pedestrian Return to Class and Attribute Overview table Emergency Personnel Attribute Options Examples ● Pedestrians acting as Police Officers, Fire Fighters, or Medics should have the Emergency attribute set to True. ● Look for Uniforms, Badges, and other distinctive features to identify. ● Because Uniforms vary greatly by country it is a good idea to also use contextual clues, such as the immediate presence of an ambulance or police vehicle to identify. True Emergency Medical Technicians are providing medical service to a third pedestrian. This is a good case to use pedestrian activity to help identify them as Emergency Personnel"
+    },
+    {
+      "page": 110,
+      "text": "● It is also acceptable to consider an activity being performed by a uniformed pedestrian. ● All other Pedestrians should have the Emergency Attribute set to False. ● If a Pedestrian in Uniform cannot be clearly distinguished as, Police, Fire Fighter, or Paramedic (For example Police and Army in some countries wear nearly identical uniforms) set the attribute to false. False Sanitation Technicians perform an important service, but are not considered Emergency Personnel, set the Attribute to False Return to Class and Attribute Overview table Traffic Flagger Attribute Options Examples ● The Pedestrian is working as a Traffic Controller. They are directing or guiding traffic flow from a position on or adjacent to the roadway, using hand-signals, a flag, flashlight, or sign. ● For Police Officers, Emergency Medical Technicians, or Firefighters directing traffic both this attribute and Emergency Personnel should True Work Zone traffic flaggers are a common sight in the USA during summer months, they often work in very close proximity to traffic so it is very important they are properly annotated and attributed."
+    },
+    {
+      "page": 111,
+      "text": "be set to true. This scenario is likely around traffic accidents. This Police Officer in Seoul is using a light wand to direct traffic. Both the Traffic Flagger and Emergency Personnel Attributes should be true for this case. ● The Pedestrian is not working as a Traffic controller using a flag, flashlight or, or sign. ● A pedestrian who is simply holding a flag, flashlight, or sign on the roadside is not a Flagger, False This construction worker is operating a jackhammer, not flagging traffic. The Traffic Flagger attribute should be False. Every spring the Girl Scouts of America sell cookies as a fundraiser, roadside signs announcing this are common. While they attract a lot of traffic they are not directing"
+    },
+    {
+      "page": 112,
+      "text": "traffic, so the Flagger attribute should be false. Return to Class and Attribute Overview table Bicycle A non-motorized vehicle that is generally two-wheeled and is propelled by pedals. This category also includes Tricycles ● Bicycle, a two wheeled human powered by pedals either directly on the axle or connected to a drive gear by a chain, open frame vehicle. Bicycles are a popular form of transport through most of the world Bicycles powered by pedals directly on the axle are uncommon today, but some history enthusiasts restore and ride them"
+    },
+    {
+      "page": 113,
+      "text": "● Human-motor hybrid powered using pedals and/or a small motor are also Bicycles. Dual powered bikes with pedals and small electric motors are popular in many areas, label these as Bicycles ● Bicycles designed for 2 more more riders are also included in this class A Tandem Bicycle or Bicycle built for 2 ● Tricycle, a three wheeled human powered or human-motor hybrid powered, either directly on the axle or connected to a drive gear by a chain, open frame vehicle Tricycles built for adults are becoming more popular in the United States"
+    },
+    {
+      "page": 114,
+      "text": "● The front of a Bicycle or Tricycle is defined as the end where the handlebar is located, for tandem bicycles use the set of handle bars used by the first rider in line. This unusual configuration called a recumbent bike should have the front oriented on the end with the handlebars, even though the cranks are mounted in front. ● A Ridden Bicycle has the rider or riders annotated together with the Bicycle Extend the annotation to include both riders in this case"
+    },
+    {
+      "page": 115,
+      "text": "● Annotate Bicycles as tightly as possible with the frame and wheels, or Frame + Wheels + Rider if ridden. Exclude lightweight or vertical accessories such as flags or small mirrors at the end of the handlebars ● Larger accessories that increase the length or width and present a collision risk, such as cargo bags over the wheels or training wheels, should be included. Flags mounted on Bicycles can improve safety and visibility, the portion that extends above the rider’s head does not need to be included in the annotation Cargo bags which expand the width of a Bicycle do need to be included in the bounding box Return to Class and Attribute Overview table Action Attribute Options Examples"
+    },
+    {
+      "page": 116,
+      "text": "● Bicycles can be in a variety of states of use. Use Ridden if the Bicycle clearly has a rider astride the bicycle. ● A Ridden Bicycle should have the rider and Bicycle annotated together. Ridden The bicycles in this image are all being Ridden ● Bicycles can be in a variety of states of use. Use Walked if the Bicycle is being pushed/pulled by a pedestrian next to the Bicycle ● A Bicycle being Walked should have a separated annotation from the Pedestrian walking it, the Rider Attribute should be False in conjunction with the Action Attribute being Walked Walked This cyclist is walking her bike"
+    },
+    {
+      "page": 117,
+      "text": "● Bicycles can be in a variety of states of use. Use Racked if the Bicycle is being carried on a rack mounted on another Class of Vehicle, do not use it for stationary bike rack infrastructure. Racked Bicycles mounted on a car rack should have the bicycle Action Attribute set to Racked ● Bicycles can be in a variety of states of use. Use Parked for a Bicycle where no rider is present and is not being carried on another Vehicle Class. The bike may be attached to bike rack infrastructure, lying on the ground, standing on its own support stand, or leaning against another object. ● Parked Bicycles located more than 10 Meters from the road can be left unannotated. Parked The bike attached to this artistic bike rack should have the Action Attribute set to Parked, not Racked which is meant for racks attached to other Classes"
+    },
+    {
+      "page": 118,
+      "text": "● Bicycles can be in a variety of states of use. Use unknown when the rider is mounting or dismounting. Also use unknown if the bicycle is in some state that does not fit the defined categories, such as a bicycle in motion on its own wheels without a rider Other This less than graceful dismount is a good candidate for the Action Attribute to be set to Other Return to Class and Attribute Overview table Turn Signal Attribute Options (Set per frame) Examples ● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● A turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle Left The Left turn signal of this aftermarket Bicycle light is clearly active"
+    },
+    {
+      "page": 119,
+      "text": "● In Single Frame Scenes only set to Left if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate ● Hand signal with left hand of the rider extended out to the side Left The left turn signal with left hand of the rider extended out to the side ● Hand signal with right hand of the rider upward Left The right turn signal with right hand of the rider upward"
+    },
+    {
+      "page": 120,
+      "text": "● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● For a turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● This Attribute should be set per frame ● In Single Frame Scenes only set to Right if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate Right The Right turn signal of this aftermarket Bicycle light is clearly active ● Hand signal with right hand of the rider extended out to the side Right The right turn signal with right hand of the rider extended out to the side"
+    },
+    {
+      "page": 121,
+      "text": "● Hand signal with left hand of the rider upward Right The right turn signal with left hand of the rider upward ● Both Turn Signals are visibly active (Emergency or Hazard lights) ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● For a turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● This Attribute should be set per frame ● In Single Frame Scenes only set to Both if Amber Colored signals are lit, otherwise use None or Unknown as appropriate. Both Both turn signals of this aftermarket Bicycle light are clearly active, likely used to indicate it is moving much more slowly than surrounding traffic"
+    },
+    {
+      "page": 122,
+      "text": "● Turn signal lights are visible, but clearly not in use. ● Arms of the rider are visible, and no hand signal is shown. None Neither turn signal of this aftermarket Bicycle light is lit, it is being used in taillight mode. ● The turn signals are not visible, are ambiguous, or simply are not present. ● The arms of the rider are not visible, or those hand signals are ambiguous Unknown A parent teaching a child to ride a bike. Children’s bikes often do not have lights because manufacturers do not expect children to ride on the road or after dark. Return to Class and Attribute Overview table Wheeled Slow"
+    },
+    {
+      "page": 123,
+      "text": "A broad category for objects with wheels that may be pushed, pulled, or ridden but do not fit into Bicycle or Motorcycle classes. Examples are wheelchairs or mobility assistance devices (other than walking sticks, crutches, and canes), Kick Scooters, shopping carts, hand-trucks, carts, small wagons, large tools, rolling luggage, or riding toys. To be classified as Wheeled Slow the object must have detectable Wheels and must not be capable of speeds greater than 30 KM/H under normal use. ● Hand Trucks should get a Wheeled Slow Annotation Hand Trucks are commonly used by delivery people to move goods. ● Kick Scooters can be distinguished from e-Scooters usually by the lack of lights or signals, lighter weight frames, smaller wheels, and lower ground clearance. Kick Scooters are popular with both children and adults ● Shopping Carts, also called Trolleys or Buggies in some areas, should get a Wheeled Slow Annotation. ● Trolley is also used to refer to a transit vehicle that runs on rails,"
+    },
+    {
+      "page": 124,
+      "text": "those should have a Large Vehicle Annotation Shopping Carts, called Trolleys in some countries, are a common sight in market parking areas but are also sometimes seen along the roadside In the United States Trolley refers to a specific style of Tram, these need to be labeled as Othter Vehicles with the appropriate attributes. ● Riding toys for children should be annotated as Wheeled Slow, even if they appear to include a low power motor. Children’s riding toy cars are becoming increasingly realistic, they do not get a Vehicle Annotation and should have a Wheeled Slow annotation instead."
+    },
+    {
+      "page": 125,
+      "text": "● Strollers should be annotated as Wheeled Slow A stroller should be labeled as Wheeled Slow ● Pedestrians using walking assistance devices fitted with wheels This Pedestrian is using a Walker for mobility assistance, it needs to be included in the pedestrian annotation"
+    },
+    {
+      "page": 126,
+      "text": "● Determining the Front of a Slow Wheeled Class Object can be tricky. For Objects that are pushed, the Front is the side Opposite of the Pedestrian pushing it. ● For Objects that are pulled, the Front is the side immediately behind the Pedestrian pulling it. ● For Objects that are ridden, the Front is the side the operator faces when operating. ● For autonomous objects that are not moving or seen in single frame scenes it may be necessary to make a subjective determination based on aesthetics. This Uber Eats delivery robot has no operator and is neither pushed nor pulled. Based on the appearance the front appears to be the end with the two round lights and the rear the end with the short sensor mast ● A Wheeled Slow object that is being ridden should have the Rider annotated together with the Wheeled Slow object. ● A Wheeled Slow object that is pushed or pulled should have separate annotations for the Wheeled Slow object and the Pedestrian using it. People mowing their lawns are a common sight in the USA during the Spring and Summer Months. Annotate the Lawnmower and the Pedestrian separately, and set the action attribute for the Lawnmower as Pushed Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 127,
+      "text": "Action (Action_Wheeled_Slow) Attribute Options Examples ● The Wheeled Slow Object is being ridden. ● The rider should be annotated together with the Wheeled Slow object if it is being ridden Ridden This senior’s mobility scooter should have the Action Attribute set to Ridden ● The Wheeled Slow Object is being pushed or is operated in a walk-behind mode. ● A Wheeled Slow Object being pushed should be annotated separately from the Pedestrian Pushed Strollers are a tricky case because there is usually a person pushing and a person riding, use pushed in this case because the person pushing controls the motion."
+    },
+    {
+      "page": 128,
+      "text": "● The Wheeled Slow Object is being pulled or operated in a walk-ahead mode. ● A Wheeled Slow Object being pulled should be annotated separately from the Pedestrian Pulled This wagon full of apples should have the Action Attribute set to Pulled ● The Wheeled Slow Object is being walked from alongside Walked People do not always use shopping carts in the expected manner, this one is being walked from alongside."
+    },
+    {
+      "page": 129,
+      "text": "● The Wheeled Slow object is mounted to the exterior of a larger vehicle for transport. ● Also used for Wheeled Slow Objects fully contained in/on a cargo compartment of another vehicle that are visible enough to be annotated, do not annotate if only seen through a window. Racked A Senior Car loaded on to a carrying rack mounted on the trailer hitch should have the Action Attribute set to Racked ● The Wheeled Slow Object is not currently being used. Parked This Pallet Jack is sitting empty and unattended, Action should be set to Parked. ● Use Other for Robots that operate themselves. Also used for ridden Wheeled Slow objects that the Rider is in the process of mounting or dismounting. Other Use other for Delivery Robots such as this"
+    },
+    {
+      "page": 130,
+      "text": "model from Starship Technologies Return to Class and Attribute Overview table Motorcycle A motorized vehicle that only has 2 or 3 wheels and no doors or is not at least partially enclosed. 3 Wheeled Tuk-Tuks which have a partially enclosed passenger compartment are a part of the Standard Vehicle Class . ● Motorcycle The Harley Davidson Road King is a well known example of a Motorcycle. Motorcycles come in many sizes and styles"
+    },
+    {
+      "page": 131,
+      "text": "● Power Trike The Harley-Davidson Freewheeler is an example of a 3 wheeled motorcycle with 1 wheel forward and 2 to the rear ● The Front of a motorcycle is defined as the end where the handlebars are located, regardless of if it has 2 or 3 wheels The Yamaha Tricity is an example of a 3 wheeled motorcycle with 2 wheels in the front and 1 in the rear"
+    },
+    {
+      "page": 132,
+      "text": "● The Philippines Tricycle should not be included in the motorcycle class, it is much closer in form to an Auto-Rickshaw or Tuk-Tuk and should be included in that class. The Philippines Tricycle is very similar to a Tuk-Tuk, and should be baled as a Standard Vehicle with the Tuk-Tuk subclass ● Annotate the Motorcycle as tightly as possible to the Frame and Wheels, or Frame + Wheels + Rider if ridden. Lightweight accessories like flags can be excluded. ● Include heavier accessories such as sidecars or cargo paniers. Exclude the large Texas flag protruding from this motorcycle These cargo boxes increase the width and"
+    },
+    {
+      "page": 133,
+      "text": "present a collision risk, include them in the annotation Return to Class and Attribute Overview table Action Attribute Options Examples ● Motorcycles can be in a variety of states of use. Use Ridden if the Motorcycle clearly has a rider astride the Motorcycle. ● Annotate the Motorcycle and Rider together when it is ridden. Ridden This Motorcycle is being Ridden ● Motorcycles can be in a variety of states of use. Use Walked if the Motorcycle is being pushed/pulled by a pedestrian next to the Motorcycle ● A Motorcycle being Walked should have a separated annotation from the Pedestrian walking it. Walked This Motorcyclist is walking their bike to a clear space to start riding."
+    },
+    {
+      "page": 134,
+      "text": "● Motorcycles can be in a variety of states of use. Use Racked if the Motorcycle is being transported on a rack fitted to another vehicle. Racked These motorcycles are racked on a hitch rack, a rack that fits a trailer hitch receiver. ● Motorcycles can be in a variety of states of use. Use Parked for a Motorcycle where no rider is present and is not being carried on another Vehicle Class. ● Parked Motorcycles located more than 10 Meters from the road can be left unannotated. Parked This Motorcycle has no rider immediately present and is in a driveway with the kickstand deployed, all signs it is Parked. ● Motorcycles can be in a variety of states of use. Use unknown when the rider is mounting or dismounting. Also use unknown if the Motorcycle is in some state that does not fit the defined categories, such as a Motorcycle in motion on its own wheels without a rider Other Trick mounting technique? Crazy pose for a"
+    },
+    {
+      "page": 135,
+      "text": "photo? We’re really not sure what is happening, which is why this is a good candidate for Other. Return to Class and Attribute Overview table Emergency Vehicle Attribute Options Examples ● The Motorcycle performs a Law Enforcement or Emergency function, and the flashers are active. Active A motorcycle police officer prepares to make a traffic stop, the lights are Active ● The Motorcycle performs a Law Enforcement or Emergency function, but the flashers are not active. Inactive Police Motorcycles are part of the fleets of Police departments worldwide, these are parked with no flashing lights active."
+    },
+    {
+      "page": 136,
+      "text": "● The Motorcycle does not perform a Law Enforcement or Emergency function False While these Motorcycle Club Members are wearing similar clothing resembling a uniform, they are not Law Enforcement. Note that the Motorcycles are customized and the large back patches are a common feature of motorcycle club jackets Return to Class and Attribute Overview table Headlights / Taillights Attribute Options Examples ● The Headlights or Taillights are visibly lit. On The headlights are clearly lit"
+    },
+    {
+      "page": 137,
+      "text": "● The Headlights or Taillights are visibly unlit Off The headlights are clearly off ● The Lights are not visible or the lit or unlit status is ambiguous Unknown Motorcycle owners love to customize their rides, sometimes this makes it difficult to determine headlights from decorations. If it is too unclear, use Unknown Return to Class and Attribute Overview table Brake Lights Attribute Options (Set per frame) Examples"
+    },
+    {
+      "page": 138,
+      "text": "● The Brake Lights are visibly lit. ● Motorcycles frequently have a combined brake and taillight assembly, comparing light intensity over a few frames will likely be necessary ● Use context to identify if a motorcycle may be slowing down. On This super bright Brake Light is hard to miss ● The Brake Lights are visibly unlit. Off The Brake Lights of this parked Motorcycle are clearly unlit ● The Brake Lights are not visible, cannot be distinguished from Taillights or decorative lights, or the lit or unlit status is ambiguous. Unknown The color of this light could cause confusion, the position suggests a brake light but the"
+    },
+    {
+      "page": 139,
+      "text": "color suggests it may be decorative. Use Unknown unless it can be determined by other context, such as the presence of additional brake lights in another location. Return to Class and Attribute Overview table Turn Signal Attribute Options (Set per frame) Examples ● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● A turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● In Single Frame Scenes only set to Left if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate Left The Left turn signal is clearly active, separate Amber colored Turn Indicators make this unambiguous."
+    },
+    {
+      "page": 140,
+      "text": "● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● For a turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● This Attribute should be set per frame ● In Single Frame Scenes only set to Right if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate Right The Right turn signal is clearly active, separate Amber colored Turn Indicators make this unambiguous. Color changing LED lights are increasingly popular with riders, Turn, Brake, and Tail Lights may be in the same assembly ● Both Turn Signals are visibly active (Emergency or Hazard lights) ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● For a turn signal that changes to inactive, it has 1 or fewer cycles Both This Motorcycle has Hazard Lights active"
+    },
+    {
+      "page": 141,
+      "text": "over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● This Attribute should be set per frame ● In Single Frame Scenes only set to Both if Amber Colored signals are lit, otherwise use None or Unknown as appropriate. ● Turn signal lights are visible, but clearly not in use. None This parked Motorcycle has no turn signals lit. ● The turn signals are not visible, or are ambiguous. Unknown This motorcycle has so many custom lights on it identifying the turn signals could be difficult Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 142,
+      "text": "e-Scooter A small lightweight mode of transportation that has a platform for standing on and generally 2 wheels. e-Scooters are powered by a small electric motor and can usually be distinguished from kick scooters by heavier frames, lights, and larger tires. ● e-Scooter e-Scooter rental services have made e-Scooters a common sight in many US cities ● Kick Scooters can be distinguished from e-Scooters usually by the lack of lights or signals, lighter weight frames, smaller wheels, and lower ground clearance. Kick Scooters are popular with both children and adults, they should be labeled as part of the “Wheeled Slow” class."
+    },
+    {
+      "page": 143,
+      "text": "● The Front of a Scooter is the end with the handle bars. ● If the full extent of the eScooter is not visible in the scene use standard sizing of 1.0M Long x 0.5M Wide x 1.2M Tall (with no rider) Return to Class and Attribute Overview table Action Attribute Options Examples ● The scooter has a rider currently using the vehicle Ridden This eScooter is being Ridden ● Walked, the Scooter is currently being moved by a pedestrian walking alongside Walked ● Racked, the Scooter is being transported on a rack attached to another Object Class Racked"
+    },
+    {
+      "page": 144,
+      "text": "● The scooter does not have a rider currently using the vehicle ● Do not annotate folded eScooters being carried, on the ground, or leaning against other structures. A folded scooter does not closely enough resemble a scooter that can be ridden immediately. Parked This eScooter is parked and waiting for rental ● Other Other Return to Class and Attribute Overview table Headlights / Taillights Attribute Options Examples ● The Headlights or Taillights are visibly lit. On Placement and power of eScooter headlights"
+    },
+    {
+      "page": 145,
+      "text": "can be inconsistent, this model has 3 headlights that are clearly on ● The Headlights or Taillights are visibly unlit Off This aftermarket headlight is clearly off ● The Lights are not visible, the lit or unlit status is ambiguous, or headlights or tailights are not present. Unknown This eScooter has a purple LED strip on the front, but not a tradtitional headlight, use Unknown in this case because there is no white colored focused beam headlight present Return to Class and Attribute Overview table Brake Lights Attribute Options (Set per frame) Examples"
+    },
+    {
+      "page": 146,
+      "text": "● The Brake Lights are visibly lit. ● On an eScooter brake lights may be orange in color On The Brake Lights are clearly lit. ● The Brake Lights are visibly unlit. Off The Brake Lights of this eScooter are clearly unlit ● The Brake Lights are not visible, cannot be distinguished from Taillights, are not present, or the lit or unlit status is ambiguous. ● Brake Lights are not required equipment on eScooters in many areas, less expensive or older models may not have them. Unknown Most eScooter brake lights aren’t visible from the side, use Unknown in this case"
+    },
+    {
+      "page": 147,
+      "text": "Return to Class and Attribute Overview table Turn Signal Attribute Options (Set per frame) Examples ● The Left Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● A turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● In Single Frame Scenes only set to Left if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate Left The left turn signal is clearly active. ● The Right Turn Signal is visibly active. Rear Turn Signals may be either Amber or Red in the USA. ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn Right"
+    },
+    {
+      "page": 148,
+      "text": "signal should cycle on and off between 2 and 4 times. ● For a turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● This Attribute should be set per frame ● In Single Frame Scenes only set to Right if an Amber Colored signal is lit, otherwise use None or Unknown as appropriate The Right turn signal is clearly active. ● Both Turn Signals are visibly active (Emergency or Hazard lights) ● To determine if a signal is active, observe over 10 frames in a multi-frame scene, an active turn signal should cycle on and off between 2 and 4 times. ● For a turn signal that changes to inactive, it has 1 or fewer cycles over a 10 frame span, change the attribute to reflect this at the first frame the signal goes dark in the last cycle ● This Attribute should be set per frame Both Turn signals on this eScooter are both in use. On an eScooter the blinking of turn signals may not be fully synchronized in this mode so observe carefully"
+    },
+    {
+      "page": 149,
+      "text": "● In Single Frame Scenes only set to Both if Amber Colored signals are lit, otherwise use None or Unknown as appropriate. ● Turn signal lights are visible, but clearly not in use. None The turn signals on this escotter are not in use. ● The turn signals are not visible, not installed, or have an ambiguous activation status. ● Turn Signals are not required equipment on eScooters in most locations currently, we expect Unknown will be frequently used. Unknown Currently many eScooters do not have Turn Signals as standard equipment, use Unknown when no Turn Signal can be located."
+    },
+    {
+      "page": 150,
+      "text": "The location of the rider and the direction the scooter is facing make it impossible to detect is turn signals are present or active Return to Class and Attribute Overview table Other Pedestrian/Bicycle Use this class for New or Unusual Human Powered or Motorized devices where the user or operator is not in an enclosed compartment that is not covered by another Label Class. Check carefully that there is not a better Label Class before using this one."
+    },
+    {
+      "page": 151,
+      "text": "● Use for unusual human powered devices. ● These should be substantially different from other classes in either overall shape or propulsion method. For example the Strandbeest Bicycle replaces the rear wheel with a set of mechanical legs, or a bicycle that was propelled by a rowing motion would fit this category. The Strandbeest is similar to a bicycle but has the rear wheel replaced with an array of mechanical legs ● Do not use for strange examples of something that still belongs to another Label Class Even with the addition of a lawn chair and extended body and handlebars, this is still a bicycle, and should be labeled and classified as such."
+    },
+    {
+      "page": 152,
+      "text": "● Inverted Pendulum Vehicles, Segway is the best known of these, are included in this class Segway 2 wheeled personal mobility devices were briefly very popular, and are now more of a novelty and rarely seen. They are an excellent example of an Other class vehicle ● Use for unusual motorized devices not capable of reaching speeds required for highway or arterial driving. This Motorized Sofa is an example of both amazing engineering and eccentricity, it is a great candidate for the Other Pedestrian/Bicycle class"
+    },
+    {
+      "page": 153,
+      "text": "● Small excavators and tractors would already be covered by the Other Vehicle Class and should not be labeled as an Other Pedestrian/Bicycle Riding Lawn Tractors are part of the Other Vehicle Class Return to Class and Attribute Overview table Action Attribute Options Examples ● The Other Pedestrian/Bicycle Object is being Ridden, it has a person or persons sitting or standing on it to operate it. ● Unusual examples may have the operator in unusual positions ● Annotate Riders together with the Object being Ridden Ridden The Motorized Sofa should have the Action Attribute set to Ridden"
+    },
+    {
+      "page": 154,
+      "text": "● The Other Pedestrian/Bicycle Object is being moved from alongside by a pedestrian. ● In this case the Object and the Pedestrian walking it should have separate annotations Walked This Monowheel is being walked ● Other Pedestrian/Bicycle Object is being carried on a rack mounted on another Class of Vehicle or in the main cargo compartment. Do not annotate objects that are in the passenger compartment only visible through a window. Racked Segways mounted on a car rack should have the Action Attribute set to Racked ● Use Parked for an Other Pedestrian/Bicycle Object where no rider is present and is not being carried on another Vehicle Class. The Other Pedestrian/Bicycle Object may be attached to bike rack infrastructure, lying on the ground, standing on its own support stand, or leaning against another object. Parked This Strandbeest Bike is sitting parked, Action should be set to Parked."
+    },
+    {
+      "page": 155,
+      "text": "Void (Void) Stationary objects whose appearance is similar to People, Bicycle or Wheeled Slow. ● Use unknown when the rider is mounting or dismounting, or if the action being performed by the operator or rider is unclear. ● Do not use it for pedestrians staring at a particularly weird Object, in that case the Object is parked and the Pedestrian is separate. Other This unusual device is a sit inside Mono-Wheel, the rider is shown dismounting so the Action Attribute is set to Other Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 156,
+      "text": "● Add Void Label on the stationary objects looking similar to humans, such as human-shaped construction signs or mannequins Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 157,
+      "text": "[Animals] Unified Ontology Annotation Instructions Status: DRAFT | Ready for REVIEW | ACCEPTED | OBSOLETE Version: 1.00 Author: Stephen Bugge Andrea Bautista (Woven by Toyota, U.S., Inc.) Alexander Song (Woven NA) Lenny Pak Created: Dec 13, 2024 Last updated: Jul 14, 2025 Reviewer Status Notes Masaaki (Macky) Ya… Approved Anastasia Dubrovina Not started Wadim Kehl Not started Christian Potthast Not started Shota Makita (DEN… Approved Eiji Nakatsugawa Approved Mike Elkins Not started Chris Ochoa Not started Jacopo Serafin Under review Made first pass Amruta Kulkarni Not started Phuc Truong Not started"
+    },
+    {
+      "page": 158,
+      "text": "Reviewer Status Notes Takeki Mori Not started Ken Tanabe Approved Mar 10, 2025 Hayato Ito Not started Alireza Nakhaei Not started Peyman Yadmellat Not started Label Class Definitions and Attributes Label Class Definitions and Attributes are governed by the Unified Annotation Ontology and should match, changes to the Unified Ontology will require updates to this document. Animals Animals Class and Attribute Overview Label class Common Attributes & options Specific attribute & options Note Large Animal Large_Animal Animals greater than 1 *: select only one per scene (task) **: select per"
+    },
+    {
+      "page": 159,
+      "text": "Meter tall or 50kg Typical image frame Small Animal Small_Animal Animals less than 1 Meter tall or 50kg but Greater than 15 CM and 2kg Typical image ● Sub_Class_S_Animal * ○ [Cat,Dog,Kangaroo, Other] Large Animal Includes animals such as Horses, Mules, Cows, Moose, Deer, Elk, Camels, and Elephants. If an animal not listed is encountered but can be identified and searched on the internet, use the general criteria of the average size of the animal species should be at least 1 Meter in height at the shoulder or estimated to weigh 50 kg or more. If an unidentifiable animal species is encountered, evaluate the size/mass as best possible from scene context. ● The front of a Large Animal is the end of the animal where the neck and head are, the tail is the back of the animal. ● In the event that you encounter a snake or other legless creature the front is the end with the head. ● Include the entire animal, including tusks, long tails, or large antler racks in the annotation. This massive moose is facing towards the left edge of the road, in a 3D Cuboid task the front"
+    },
+    {
+      "page": 160,
+      "text": "● Try to limit Animal annotations to actual animals, only annotate a representation (Image on sign, animatronics, statuary, plush toy) if it is nearly indistinguishable from the actual animal. ● Dead animals on the roadside or in the road should be annotated if they retain their form and are still identifiable. of the cuboid should be on the side where the neck is. ● Large Animals may be pulling a Towed Object, the Towed Object should be annotated separately. Horse drawn carriages are still used in Amish Communities in the US Midwest and East Coast states. To properly annotate the horse should be labeled as a Large Animal and the carriage as a Towed Object. ● If the Animal is being ridden, annotate the rider and any riding tackle together with the animal. Return to Class and Attribute Overview table"
+    },
+    {
+      "page": 161,
+      "text": "Small Animal Includes animals such as Racoons, Dogs, Cats, Rabbits, Possums, Kangaroos, and Monkeys. Certain anthropomorphic robots such as Boston Robotics Spot should also be included in this category. If an animal not listed is encountered but can be identified and searched on the internet, use the general criteria of the average size of the animal species should be less than 1 Meter in height at the shoulder or less than 50 kg, but should also be at least 15 cm in height and have an average species weight of 2 kg or greater. If an unidentifiable animal species is encountered, evaluate the size/mass as best possible from scene context. ● The front of a Small Animal is the end of the animal where the neck and head are, the tail is the back of the animal. ● In the event that you encounter a snake or other legless creature the front is the end with the head. ● Annotate the entire animal, including tails, horns, crests, or frills. Align the front of a 3D cuboid to the nose of this Opossum ● Try to limit Animal annotations to actual animals, only annotate a representation (Image on sign, animatronics, statuary, plush toy) if it is nearly indistinguishable from the actual animal. ● The exception to labeling only actual animals are robots that autonomously move like animals, such as the Boston Robotics Spot Boston Robotics has made their Spot robot available for commercial use, one recommended use is pavement inspections. The robot moves similarly to a dog and is"
+    },
+    {
+      "page": 162,
+      "text": "● Dead animals on the roadside or in the road should be annotated if they retain their form and are still identifiable. roughly the size and shape of a medium sized dog, so it is included in the Small Animal Class ● Very small animals that would easily pass under a standard vehicle, do not need to be annotated. Examples include small birds, mice, and small lizards or snakes. Use less than 15cm in height as a guideline, the preference is for few or no very small animals to be labeled. This tiny chipmunk should not be annotated ● Small Animals may be pulling a Towed Object , the Towed Object should be annotated separately. Dog Sledding is popular in many cold weather areas such as Canada, Alaska, and Norway Return to Class and Attribute Overview table Sub-Class/Visual Style (Sub_Class_S_Animal) Attribute Options (Select per Scene) Examples"
+    },
+    {
+      "page": 163,
+      "text": "● Cat, used for domestic house cats. Exclude bobcats, tigers, panthers, etc. Cat ● Dog, used for the many breeds of domestic dogs. Exclude Wolves, Foxes, Coyotes, Dingos, etc. Dog ● Kangaroo, used for Kangaroos, Wallaroos, and Wallabees. ● Some exceptional Red Kangaroos meet the criteria to be classified as Large Animals, to simplify classify them as Small Animals with this Sub-Class even if they exceed 1 Meter in height or appear more massive than 50kg. Kangaroo Kangaroos drinking rainwater from a road"
+    },
+    {
+      "page": 164,
+      "text": "● All others, use this label for any animal that is not specifically listed above. Other Return to Class and Attribute Overview table"
+    }
+  ]
+}

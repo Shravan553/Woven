@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Document {
+  id        String    @id @default(cuid())
+  title     String
+  version   String
+  source    String
+  pageCount Int
+  sections  Section[]
+  createdAt DateTime  @default(now())
+}
+
+model Section {
+  id        String       @id @default(cuid())
+  documentId String
+  slug      String       @unique
+  title     String
+  sortOrder Int
+  pageStart Int
+  pageEnd   Int
+  document  Document     @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  classes   LabelClass[]
+}
+
+model LabelClass {
+  id          String      @id @default(cuid())
+  sectionId   String
+  name        String
+  canonicalKey String
+  definition  String
+  sourcePage  Int
+  section     Section     @relation(fields: [sectionId], references: [id], onDelete: Cascade)
+  attributes  Attribute[]
+  @@unique([sectionId, canonicalKey])
+}
+
+model Attribute {
+  id           String         @id @default(cuid())
+  classId      String
+  name         String
+  canonicalKey String
+  cardinality  String         @default("per_frame")
+  sourcePage   Int
+  labelClass   LabelClass     @relation(fields: [classId], references: [id], onDelete: Cascade)
+  values       AllowedValue[]
+  @@unique([classId, canonicalKey])
+}
+
+model AllowedValue {
+  id          String    @id @default(cuid())
+  attributeId String
+  value       String
+  sortOrder   Int
+  attribute   Attribute @relation(fields: [attributeId], references: [id], onDelete: Cascade)
+  @@unique([attributeId, value])
+}
+
+model SourceReference {
+  id         String   @id @default(cuid())
+  page       Int
+  entityType String
+  entityKey  String
+  excerpt    String
+  @@index([page])
+  @@index([entityType, entityKey])
+}
+
+model Relationship {
+  id            String   @id @default(cuid())
+  name          String
+  fromClassKey  String
+  toClassKey    String
+  sourcePage    Int
+  description   String
+  @@index([fromClassKey, toClassKey])
+}
